@@ -17,8 +17,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $usuario = $consulta->fetch();
 
         if ($usuario && password_verify($password, $usuario['password'])) {
+            $volver = $_SESSION['volver'] ?? '';
+            unset($_SESSION['volver']);
             iniciar_sesion($usuario);
-            redirigir('index.php');
+            // Si venía de una página protegida, vuelve a ella (solo rutas internas).
+            if ($volver !== '' && str_starts_with($volver, '/') && !str_starts_with($volver, '//')) {
+                redirigir($volver);
+            }
+            // Cada rol entra a su pantalla principal.
+            redirigir(match ($usuario['rol']) {
+                'profesional' => 'panel_profesional.php',
+                'admin'       => 'admin/usuarios.php',
+                default       => 'index.php',
+            });
         }
         // Mismo mensaje en ambos casos para no revelar qué correos existen.
         $error = 'Correo o contraseña incorrectos.';

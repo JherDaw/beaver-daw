@@ -58,7 +58,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'nombre' => $datos['nombre'],
                 'rol'    => $datos['rol'],
             ]);
-            redirigir('index.php');
+            aviso('Cuenta creada. ¡Bienvenido a Beaver!');
+            redirigir($datos['rol'] === 'profesional' ? 'mis_servicios.php' : 'index.php');
         }
     }
 }

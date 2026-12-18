@@ -4,6 +4,6 @@
         <p>Beaver · Proyecto DAW G03 · CEAC FP 2026-2027</p>
     </div>
 </footer>
-<script src="../js/validacion.js"></script>
+<script src="<?= defined('RAIZ') ? RAIZ : '' ?>../js/validacion.js"></script>
 </body>
 </html>

@@ -11,8 +11,13 @@ function conexion(): PDO
     static $pdo = null;
 
     if ($pdo === null) {
+        // En el hosting se puede crear src/config.php (no se sube a GitHub)
+        // con putenv('DB_HOST=...'), etc.
+        if (is_file(__DIR__ . '/config.php')) {
+            require_once __DIR__ . '/config.php';
+        }
         $host = getenv('DB_HOST') ?: 'localhost';
-        $base = getenv('DB_NAME') ?: 'db_beaver';
+        $base = getenv('DB_NAME') ?: 'beaver_db';
         $user = getenv('DB_USER') ?: 'root';
         $pass = getenv('DB_PASS') ?: '';
 
