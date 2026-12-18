@@ -1,0 +1,8 @@
+src/config.php
+public/uploads/*
+!public/uploads/.gitkeep
+!public/uploads/.htaccess
+tests/capturas/
+tests/resultados.json
+.DS_Store
+Thumbs.db
